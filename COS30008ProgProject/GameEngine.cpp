@@ -235,6 +235,8 @@ void GameEngine::ShowMainMenu()
 
 void GameEngine::StartNewGame()
 {
+    ResetGameState();
+
     mainMenuMusic.stop();
     cout << "\nStarting new game...\n";
     cout << "Your ship: " << m_PlayerShip.GetName() << endl;
@@ -1009,6 +1011,25 @@ void GameEngine::LoadGame()
     }
 
     cout << "\nGame loaded successfully!\n";
+}
+
+void GameEngine::ResetGameState()
+{
+    // Reset ship to default starting stats
+    m_PlayerShip = Ship("Star Voyager", 100, 50, 10);
+
+    // Reset story progress to defaults
+    m_Progress = GameProgress();   
+
+    // Clear travel history 
+    m_TravelHistory.Clear();
+
+    // Clear event queue + action history
+    m_EventQueue.Clear();
+    m_ActionHistory.Clear();
+
+    // Reset star map to the first system (Earth)
+    m_StarMap.MoveTo("Earth");
 }
 
 void GameEngine::Run()

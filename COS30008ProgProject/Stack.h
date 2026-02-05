@@ -129,6 +129,15 @@ public:
         }
         cout << endl;
     }
+
+    void Clear()
+    {
+        while (!IsEmpty())
+        {
+            T temp;
+            Pop(temp);
+        }
+    }
 };
 
 #endif

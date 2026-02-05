@@ -90,6 +90,18 @@ public:
         }
         cout << endl;
     }
+
+    void Clear()
+    {
+        Node* current = head;
+        while (current)
+        {
+            Node* temp = current;
+            current = current->next;
+            delete temp;
+        }
+        head = nullptr;
+    }
 };
 
 #endif

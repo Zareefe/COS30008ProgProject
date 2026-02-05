@@ -70,6 +70,7 @@ private:
     void ShowControls();
     void SaveGame();
     void LoadGame();
+    void ResetGameState();
 
     // random engine
     std::mt19937 m_Rng;

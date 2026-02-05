@@ -143,6 +143,15 @@ public:
         }
         cout << endl;
     }
+
+    void Clear()
+    {
+        while (!IsEmpty())
+        {
+            T temp;
+            Dequeue(temp);
+        }
+    }
 };
 
 #endif
